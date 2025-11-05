@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Secure Password Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <h2><i class="bi bi-box-arrow-in-right me-2"></i>Welcome Back</h2>
+                <p class="text-muted">Sign in to access your secure vault</p>
+            </div>
+            
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                
+                <div class="mb-3">
+                    {{ form.username.label(class="form-label") }}
+                    {{ form.username(class="form-control", placeholder="Enter your username") }}
+                    {% if form.username.errors %}
+                        <div class="text-danger small mt-1">
+                            {% for error in form.username.errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    <div class="input-group">
+                        {{ form.password(class="form-control", placeholder="Enter your password", id="loginPassword") }}
+                        <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword">
+                            <i class="bi bi-eye" id="loginEyeIcon"></i>
+                        </button>
+                    </div>
+                    {% if form.password.errors %}
+                        <div class="text-danger small mt-1">
+                            {% for error in form.password.errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="d-grid">
+                    {{ form.submit(class="btn btn-primary btn-lg") }}
+                </div>
+            </form>
+            
+            <div class="text-center mt-3">
+                <p class="mb-0">Don't have an account? <a href="{{ url_for('register') }}">Create one here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('toggleLoginPassword').addEventListener('click', function () {
+    const password = document.getElementById('loginPassword');
+    const eyeIcon = document.getElementById('loginEyeIcon');
+    
+    if (password.type === 'password') {
+        password.type = 'text';
+        eyeIcon.className = 'bi bi-eye-slash';
+    } else {
+        password.type = 'password';
+        eyeIcon.className = 'bi bi-eye';
+    }
+});
+</script>
+{% endblock %}
